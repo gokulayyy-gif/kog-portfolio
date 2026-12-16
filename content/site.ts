@@ -138,7 +138,8 @@ export const site = {
    *  Messages will arrive in your email inbox.
    * ----------------------------------------------------------------------- */
   contactForm: {
-    web3formsAccessKey: process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "",
+    // This key is safe to be public: Web3Forms keys only allow sending to your inbox.
+    web3formsAccessKey: process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "1434bf2f-348f-4c39-8309-064f95aeb890",
     endpoint: "https://api.web3forms.com/submit",
     budgets: {
       inr: ["Under ₹10,000", "₹10,000 – ₹25,000", "₹25,000 – ₹50,000", "₹50,000+", "Not sure yet"],
