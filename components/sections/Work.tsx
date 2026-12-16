@@ -13,7 +13,7 @@ export function Work() {
           title="Websites that work hard."
           intro="A selection of websites I've designed and built for learning centres, restaurants, stores, clinics, salons, gyms and real estate."
         />
-        <WorkGrid />
+        <WorkGrid limit={4} />
       </div>
     </section>
   );

@@ -4,6 +4,7 @@ import type { Project } from "@/content/site";
 import { Tag } from "./Tag";
 import { Arrow } from "./Button";
 import { PlaceholderBadge } from "./PlaceholderBadge";
+import { HoverVideo } from "./HoverVideo";
 
 /** Project card for the Selected Work grid. Image zooms and un-greys on hover. */
 export function ProjectCard({ project, index }: { project: Project; index: number }) {
@@ -24,6 +25,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
           sizes="(min-width: 768px) 50vw, 100vw"
           className="aspect-[16/10] w-full object-cover grayscale-[60%] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04] group-hover:grayscale-0"
         />
+        {project.previewVideo && <HoverVideo src={project.previewVideo} />}
         <span className="label absolute left-5 top-5 rounded-full bg-bg/85 px-3 py-1.5 text-ink backdrop-blur">
           {String(index + 1).padStart(2, "0")} / {project.category}
         </span>
@@ -58,6 +60,9 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
           ))}
         </ul>
         <div className="flex items-center gap-5 text-sm font-medium">
+          {project.slides.length > 0 && (
+            <span className="label hidden text-muted sm:inline">{project.slides.length} slides</span>
+          )}
           {project.liveUrl && (
             <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="group/l inline-flex items-center gap-1.5 hover:text-accent">
               Live site <span aria-hidden>↗</span>

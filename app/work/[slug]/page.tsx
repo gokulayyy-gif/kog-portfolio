@@ -7,6 +7,8 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Tag } from "@/components/ui/Tag";
 import { Arrow, Button } from "@/components/ui/Button";
 import { PlaceholderBadge } from "@/components/ui/PlaceholderBadge";
+import { Presentation } from "@/components/ui/Presentation";
+import { VideoEmbed } from "@/components/ui/VideoEmbed";
 
 /** Pre-builds one static page per project at build time (SSG). */
 export function generateStaticParams() {
@@ -62,7 +64,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
     <article className="pt-28 md:pt-36">
       {/* ---------- Intro ---------- */}
       <header className="container-x">
-        <Link href="/#work" className="label group inline-flex items-center gap-2 text-muted hover:text-ink">
+        <Link href="/work" className="label group inline-flex items-center gap-2 text-muted hover:text-ink">
           <Arrow className="rotate-180 group-hover:-translate-x-1 group-hover:translate-x-0" /> All work
         </Link>
 
@@ -132,7 +134,26 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
           </ol>
         </Block>
 
-        <Block index="04" title="Key screens">
+      </div>
+
+      {/* ---------- Presentation (Behance-style, full width) ---------- */}
+      <section aria-labelledby="presentation-title" className="container-x border-t border-line py-14 md:py-20">
+        <Reveal className="mb-10 md:mb-14">
+          <p className="label text-accent">04</p>
+          <h2 id="presentation-title" className="mt-3 font-display text-[clamp(2.5rem,6vw,5rem)] font-bold leading-[0.95] tracking-[-0.04em]">
+            Design presentation<span className="text-accent">.</span>
+          </h2>
+        </Reveal>
+        {project.video && (
+          <div className="mb-6 md:mb-10">
+            <VideoEmbed url={project.video} title={`${project.title} video`} />
+          </div>
+        )}
+        <Presentation slides={project.slides} title={project.title} />
+      </section>
+
+      <div className="container-x">
+        <Block index="05" title="Key screens">
           <div className="grid items-end gap-6 sm:grid-cols-[1fr_auto]">
             <figure>
               <Image
@@ -159,7 +180,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
           </div>
         </Block>
 
-        <Block index="05" title="Technical highlights">
+        <Block index="06" title="Technical highlights">
           <ul className="space-y-4">
             {cs.highlights.map((h) => (
               <li key={h} className="flex gap-4 text-lg leading-relaxed">
@@ -170,7 +191,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
           </ul>
         </Block>
 
-        <Block index="06" title="Results">
+        <Block index="07" title="Results">
           <dl className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
             {cs.results.map((r) => (
               <div key={r.label} className="flex flex-col bg-bg p-6">
@@ -181,7 +202,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
           </dl>
         </Block>
 
-        <Block index="07" title="Tech stack">
+        <Block index="08" title="Tech stack">
           <ul className="flex flex-wrap gap-2">
             {cs.stack.map((s) => (
               <li key={s}>

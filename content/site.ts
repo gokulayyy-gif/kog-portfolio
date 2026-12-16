@@ -45,6 +45,25 @@ export type Project = {
   liveUrl: string;
   /** true shows a "Placeholder" badge until you add real details */
   isPlaceholder?: boolean;
+  /**
+   * Optional short screen recording that plays when someone hovers the card.
+   * Put an .mp4 (5–10 seconds, muted, under ~3 MB) in /public/videos and
+   * write its path here, e.g. "/videos/restaurant.mp4". Leave "" for none.
+   */
+  previewVideo?: string;
+  /**
+   * Optional full video for the case study page: a YouTube or Vimeo link,
+   * e.g. "https://www.youtube.com/watch?v=..." or "https://vimeo.com/123".
+   */
+  video?: string;
+  /**
+   * Your design presentation, shown Behance-style on the case study page
+   * (full-width, one after another) and as a full-screen slideshow.
+   * - Images: 1600 px wide or more (PNG/JPG). Put them in /public/images/work.
+   * - Videos: short .mp4 screen recordings in /public/videos, with
+   *   type: "video". They autoplay muted and loop, like GIFs.
+   */
+  slides: { src: string; alt: string; caption?: string; type?: "image" | "video" }[];
   images: {
     cover: string;
     desktop: string;
@@ -279,6 +298,14 @@ const placeholderCaseStudy = (focus: string): Project["caseStudy"] => ({
   stack: ["Next.js", "Tailwind CSS", "Vercel"],
 });
 
+/** Shared placeholder slides. Replace per project with your real designs. */
+const placeholderSlides: Project["slides"] = [
+  { src: "/images/work/slides/slide-1.jpg", alt: "Placeholder slide: homepage design", caption: "Homepage" },
+  { src: "/images/work/slides/slide-2.jpg", alt: "Placeholder slide: style guide", caption: "Colours & type" },
+  { src: "/images/work/slides/slide-3.jpg", alt: "Placeholder slide: inner page design", caption: "Inner pages" },
+  { src: "/images/work/slides/slide-4.jpg", alt: "Placeholder slide: mobile screens", caption: "Mobile screens" },
+];
+
 export const projects: Project[] = [
   {
     slug: "online-learning-platform",
@@ -295,6 +322,7 @@ export const projects: Project[] = [
       mobile: "/images/work/online-learning-platform-mobile.jpg",
       alt: "Online learning platform website shown on desktop and mobile",
     },
+    slides: placeholderSlides,
     caseStudy: placeholderCaseStudy("a place where students could find courses and learn online"),
   },
   {
@@ -312,6 +340,7 @@ export const projects: Project[] = [
       mobile: "/images/work/restaurant-website-mobile.jpg",
       alt: "Restaurant website shown on desktop and mobile",
     },
+    slides: placeholderSlides,
     caseStudy: placeholderCaseStudy("an online menu and an easy way to reserve a table"),
   },
   {
@@ -329,6 +358,7 @@ export const projects: Project[] = [
       mobile: "/images/work/ecommerce-store-mobile.jpg",
       alt: "E-commerce store shown on desktop and mobile",
     },
+    slides: placeholderSlides,
     caseStudy: placeholderCaseStudy("to sell their products online with secure payments"),
   },
   {
@@ -346,6 +376,7 @@ export const projects: Project[] = [
       mobile: "/images/work/booking-website-mobile.jpg",
       alt: "Booking website for a clinic, salon or gym shown on desktop and mobile",
     },
+    slides: placeholderSlides,
     caseStudy: placeholderCaseStudy("customers to book appointments online instead of calling"),
   },
   {
@@ -363,6 +394,7 @@ export const projects: Project[] = [
       mobile: "/images/work/real-estate-listings-mobile.jpg",
       alt: "Real estate listings website shown on desktop and mobile",
     },
+    slides: placeholderSlides,
     caseStudy: placeholderCaseStudy("to showcase properties and collect enquiries from buyers"),
   },
 ];

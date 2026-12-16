@@ -95,7 +95,17 @@ caseStudy: {
 },
 ```
 
-4. Set `isPlaceholder: false` (or delete that line).
+4. Add your design presentation in `slides` (images and short .mp4 videos, shown full width and as a slideshow):
+
+```ts
+slides: [
+  { src: "/images/work/my-project/home.jpg", alt: "Homepage design", caption: "Homepage" },
+  { src: "/videos/my-project-scroll.mp4", alt: "Scrolling through the site", caption: "Motion", type: "video" },
+],
+```
+
+   Optional: `previewVideo: "/videos/my-project-hover.mp4"` plays on the card when hovered, and `video: "https://youtu.be/..."` embeds a YouTube or Vimeo video on the case study page.
+5. Set `isPlaceholder: false` (or delete that line).
 
 The case study page, sitemap and link previews are created automatically. To remove a project, delete its block.
 
