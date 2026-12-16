@@ -36,6 +36,15 @@ export function Contact() {
               </Magnetic>
             </div>
             <div>
+              <p className="label mb-3 text-muted">Call or WhatsApp</p>
+              <a
+                href={`tel:+${site.contact.whatsapp}`}
+                className="font-display text-2xl font-semibold tracking-[-0.03em] underline decoration-line decoration-1 underline-offset-8 transition-colors hover:text-accent hover:decoration-accent"
+              >
+                {site.contact.phone}
+              </a>
+            </div>
+            <div>
               <p className="label mb-3 text-muted">Email</p>
               <a
                 href={`mailto:${site.contact.email}`}
