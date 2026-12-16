@@ -11,7 +11,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
     <article className="group relative">
       <Link
         href={`/work/${project.slug}`}
-        className="relative block overflow-hidden rounded-3xl bg-surface"
+        className="velocity-tilt relative block overflow-hidden rounded-3xl bg-surface"
         // Duplicate of the title link, so hidden from keyboard/screen readers
         tabIndex={-1}
         aria-hidden

@@ -155,6 +155,7 @@ public/images/             character and project images
 ### Performance & accessibility notes
 
 - All pages are static. Images use `next/image` (lazy-loaded, AVIF/WebP).
+- Micro-interactions: toggle squash (theme and ₹/$ switches), magnetic buttons, tap feedback on every button, pill glide (desktop nav and ₹/$ switch), origin-aware mobile menu (grows out of the menu button), search expand (filter projects in Selected Work), and velocity tilt (project images lean with scroll speed).
 - Hero intro and scroll reveals use CSS + IntersectionObserver; Framer Motion powers the mobile menu and loads only when it's opened. This keeps JavaScript small.
 - Every animation is switched off for visitors with "reduce motion" enabled.
 - Semantic HTML, skip link, visible focus rings, labelled controls, and colour contrast that passes WCAG AA.

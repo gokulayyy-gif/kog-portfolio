@@ -1,6 +1,7 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useRef, useSyncExternalStore } from "react";
+import { squash } from "@/components/ui/squash";
 
 /* Tiny store that tracks the `dark` class on <html>. */
 const subscribe = (cb: () => void) => {
@@ -15,7 +16,10 @@ const getServerSnapshot = () => false;
 export function ThemeToggle() {
   const isDark = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
+  const ref = useRef<HTMLButtonElement>(null);
+
   const toggle = () => {
+    squash(ref.current);
     const next = !isDark;
     document.documentElement.classList.toggle("dark", next);
     try {
@@ -25,11 +29,12 @@ export function ThemeToggle() {
 
   return (
     <button
+      ref={ref}
       type="button"
       onClick={toggle}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       aria-pressed={isDark}
-      className="group relative grid size-10 place-items-center rounded-full border border-line transition-colors hover:border-ink"
+      className="tap group relative grid size-10 place-items-center rounded-full border border-line hover:border-ink"
     >
       {/* Half-filled circle that rotates between modes */}
       <svg

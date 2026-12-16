@@ -5,6 +5,7 @@ import { SocialLinks } from "@/components/ui/SocialLinks";
 import { CurrencyToggle } from "@/components/ui/CurrencyToggle";
 import { WhatsappIcon } from "@/components/ui/Icons";
 import { ContactForm } from "./ContactForm";
+import { Magnetic } from "@/components/ui/Magnetic";
 
 /** CONTACT: form on the right, direct contact options on the left. */
 export function Contact() {
@@ -23,14 +24,16 @@ export function Contact() {
           <Reveal className="space-y-10 lg:col-span-4">
             <div>
               <p className="label mb-3 text-muted">Fastest reply</p>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-3 rounded-full bg-accent px-6 py-3.5 font-medium text-accent-ink transition-colors hover:bg-ink hover:text-bg"
-              >
-                <WhatsappIcon /> Chat on WhatsApp
-              </a>
+              <Magnetic>
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="tap group inline-flex items-center gap-3 rounded-full bg-accent px-6 py-3.5 font-medium text-accent-ink hover:bg-ink hover:text-bg"
+                >
+                  <WhatsappIcon /> Chat on WhatsApp
+                </a>
+              </Magnetic>
             </div>
             <div>
               <p className="label mb-3 text-muted">Email</p>

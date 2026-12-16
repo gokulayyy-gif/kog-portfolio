@@ -4,6 +4,7 @@ import { useState } from "react";
 import { site } from "@/content/site";
 import { useCurrency } from "@/components/providers/CurrencyProvider";
 import { Arrow } from "@/components/ui/Button";
+import { Magnetic } from "@/components/ui/Magnetic";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -90,7 +91,7 @@ export function ContactForm() {
           {budgets[currency].map((b, i) => (
             <label key={b} className="cursor-pointer">
               <input type="radio" name="budget" value={b} required defaultChecked={i === budgets[currency].length - 1} className="peer sr-only" />
-              <span className="inline-block rounded-full border border-line px-4 py-2 text-sm transition-colors peer-checked:border-ink peer-checked:bg-ink peer-checked:text-bg peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent hover:border-ink">
+              <span className="tap inline-block rounded-full border border-line px-4 py-2 text-sm peer-checked:border-ink peer-checked:bg-ink peer-checked:text-bg peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent hover:border-ink">
                 {b}
               </span>
             </label>
@@ -113,14 +114,16 @@ export function ContactForm() {
       </div>
 
       <div className="flex flex-wrap items-center gap-6">
-        <button
-          type="submit"
-          disabled={status === "sending"}
-          className="group inline-flex items-center gap-3 rounded-full bg-ink px-8 py-4 font-medium text-bg transition-colors hover:bg-accent hover:text-accent-ink disabled:opacity-60"
-        >
-          {status === "sending" ? "Sending…" : "Send message"}
-          <Arrow />
-        </button>
+        <Magnetic>
+          <button
+            type="submit"
+            disabled={status === "sending"}
+            className="tap group inline-flex items-center gap-3 rounded-full bg-ink px-8 py-4 font-medium text-bg hover:bg-accent hover:text-accent-ink disabled:opacity-60"
+          >
+            {status === "sending" ? "Sending…" : "Send message"}
+            <Arrow />
+          </button>
+        </Magnetic>
         <p className="text-sm text-muted">I usually reply within a few hours.</p>
       </div>
 

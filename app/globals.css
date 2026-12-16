@@ -48,6 +48,7 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+@layer base {
 /* ---------------------------------------------------------------------------
  * Base
  * ------------------------------------------------------------------------- */
@@ -79,6 +80,8 @@ body {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 2px;
+}
+
 }
 
 /* ---------------------------------------------------------------------------
@@ -272,4 +275,37 @@ body {
 .parallax-char {
   transform: translate(calc(var(--mx, 0) * 10px), calc(var(--p, 0) * 18%));
   transition: transform 0.7s var(--ease-out-expo);
+}
+
+/* ---------------------------------------------------------------------------
+ * Micro-interactions
+ * ------------------------------------------------------------------------- */
+
+/* Toggle squash: a quick squash-and-stretch when a switch is pressed */
+@keyframes squash {
+  0% { transform: scale(1, 1); }
+  30% { transform: scale(1.22, 0.78); }
+  55% { transform: scale(0.9, 1.1); }
+  75% { transform: scale(1.04, 0.96); }
+  100% { transform: scale(1, 1); }
+}
+.squash {
+  animation: squash 0.55s var(--ease-out-expo);
+}
+
+/* Tap: buttons press in slightly when clicked or tapped */
+@utility tap {
+  transition-property: color, background-color, border-color, scale;
+  transition-duration: 0.3s, 0.3s, 0.3s, 0.15s;
+  transition-timing-function: var(--ease-out-expo);
+  &:active {
+    scale: 0.95;
+  }
+}
+
+/* Velocity tilt: project images lean with scroll speed (see WorkGrid.tsx) */
+.velocity-tilt {
+  transform: perspective(1200px) rotateX(calc(var(--tilt, 0) * 1deg)) skewY(calc(var(--tilt, 0) * -0.25deg));
+  transform-origin: center center;
+  will-change: transform;
 }

@@ -21,7 +21,7 @@ export function SocialLinks({ className = "" }: { className?: string }) {
             target={href.startsWith("mailto:") ? undefined : "_blank"}
             rel="noopener noreferrer"
             aria-label={label}
-            className="grid size-11 place-items-center rounded-full border border-line text-ink transition-colors duration-300 hover:border-accent hover:bg-accent hover:text-accent-ink"
+            className="tap grid size-11 place-items-center rounded-full border border-line text-ink hover:border-accent hover:bg-accent hover:text-accent-ink"
           >
             <Icon />
           </a>

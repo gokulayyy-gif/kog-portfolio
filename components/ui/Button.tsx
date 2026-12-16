@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Magnetic } from "./Magnetic";
 
 type ButtonProps = {
   href: string;
@@ -9,7 +10,7 @@ type ButtonProps = {
 };
 
 const base =
-  "group relative inline-flex items-center gap-3 overflow-hidden rounded-full px-6 py-3.5 text-sm font-medium tracking-tight transition-colors duration-300";
+  "group relative inline-flex items-center gap-3 overflow-hidden rounded-full px-6 py-3.5 text-sm font-medium tracking-tight tap";
 
 const variants = {
   primary: "bg-ink text-bg hover:bg-accent hover:text-accent-ink",
@@ -32,21 +33,25 @@ export function Arrow({ className = "" }: { className?: string }) {
   );
 }
 
-/** Pill-shaped call-to-action link used across the site */
+/** Pill-shaped call-to-action link used across the site (magnetic on desktop) */
 export function Button({ href, children, variant = "primary", external, className = "" }: ButtonProps) {
   const cls = `${base} ${variants[variant]} ${className}`;
   if (external) {
     return (
-      <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
-        {children}
-        <Arrow />
-      </a>
+      <Magnetic>
+        <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
+          {children}
+          <Arrow />
+        </a>
+      </Magnetic>
     );
   }
   return (
-    <Link href={href} className={cls}>
-      {children}
-      <Arrow />
-    </Link>
+    <Magnetic>
+      <Link href={href} className={cls}>
+        {children}
+        <Arrow />
+      </Link>
+    </Magnetic>
   );
 }
