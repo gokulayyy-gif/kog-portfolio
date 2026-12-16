@@ -364,7 +364,7 @@ export const projects: Project[] = [
       role: ["Concept", "UI/UX design", "Brand style", "Mobile design"],
       process: [
         { title: "Discovery", text: "Listed what parents look for before joining a dance class: the guru, class timings, results on stage, and an easy way to sign up." },
-        { title: "Style", text: "Built a look from the stage itself: dancers toned in one deep red on black, with kasavu off-white Bodoni headings and zari-gold borders, like an Onam set-mundu." },
+        { title: "Style", text: "Built a look from the stage itself: dancers toned in one deep red on black, with clean kasavu off-white Bodoni headings." },
         { title: "Design", text: "Designed every section: home, the guru, classes and timings, achievements, performance videos, and a short registration form." },
         { title: "Mobile", text: "Reworked each screen for phones, since most parents will find the school through Instagram or WhatsApp." },
       ],
