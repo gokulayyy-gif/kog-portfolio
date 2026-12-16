@@ -11,7 +11,7 @@ export function Work() {
           index="01"
           eyebrow="Selected work"
           title="Websites that work hard."
-          intro="A selection of websites I've designed and built for learning centres, restaurants, stores, clinics, salons, gyms and real estate."
+          intro="A selection of my recent work, from full web apps to website design concepts. More case studies coming soon."
         />
         <WorkGrid limit={4} />
       </div>

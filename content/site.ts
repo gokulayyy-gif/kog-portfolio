@@ -275,37 +275,6 @@ export const processSteps = [
  *  images to /public/images/work. See README for details.
  * ------------------------------------------------------------------------- */
 
-/** Shared placeholder case study text. Replace per project with real details. */
-const placeholderCaseStudy = (focus: string): Project["caseStudy"] => ({
-  brief: `[PLACEHOLDER] Describe the client's business and what they needed. For example: they needed ${focus}, and their old setup was slow, hard to update or not working on mobile.`,
-  role: ["Design", "Front-end development", "Responsive build", "Launch & SEO"],
-  process: [
-    { title: "Discovery", text: "[PLACEHOLDER] What you learned about the client, their customers and goals." },
-    { title: "Design", text: "[PLACEHOLDER] How you planned the layout, style and key pages." },
-    { title: "Build", text: "[PLACEHOLDER] How you built it, and any challenges you solved." },
-    { title: "Launch", text: "[PLACEHOLDER] How you launched it and handed it over." },
-  ],
-  highlights: [
-    "[PLACEHOLDER] A technical detail you're proud of (e.g. fast image loading).",
-    "[PLACEHOLDER] A feature that made the client's life easier.",
-    "[PLACEHOLDER] How you made it work perfectly on phones.",
-  ],
-  results: [
-    { value: "[—]", label: "PLACEHOLDER: e.g. Lighthouse score" },
-    { value: "[—]", label: "PLACEHOLDER: e.g. More enquiries" },
-    { value: "[—]", label: "PLACEHOLDER: e.g. Days to launch" },
-  ],
-  stack: ["Next.js", "Tailwind CSS", "Vercel"],
-});
-
-/** Shared placeholder slides. Replace per project with your real designs. */
-const placeholderSlides: Project["slides"] = [
-  { src: "/images/work/slides/slide-1.jpg", alt: "Placeholder slide: homepage design", caption: "Homepage" },
-  { src: "/images/work/slides/slide-2.jpg", alt: "Placeholder slide: style guide", caption: "Colours & type" },
-  { src: "/images/work/slides/slide-3.jpg", alt: "Placeholder slide: inner page design", caption: "Inner pages" },
-  { src: "/images/work/slides/slide-4.jpg", alt: "Placeholder slide: mobile screens", caption: "Mobile screens" },
-];
-
 export const projects: Project[] = [
   {
     slug: "kog-learning-center",
@@ -412,60 +381,6 @@ export const projects: Project[] = [
       ],
       stack: ["UI design", "Responsive layout", "Bodoni Moda", "Inter"],
     },
-  },
-  {
-    slug: "ecommerce-store",
-    title: "E-commerce Store",
-    summary: "An online store for clothing, jewellery and handmade products, with secure checkout.",
-    category: "E-commerce",
-    year: "2025",
-    tags: ["Next.js", "Payments", "Cart"],
-    liveUrl: "",
-    isPlaceholder: true,
-    images: {
-      cover: "/images/work/ecommerce-store-cover.jpg",
-      desktop: "/images/work/ecommerce-store-desktop.jpg",
-      mobile: "/images/work/ecommerce-store-mobile.jpg",
-      alt: "E-commerce store shown on desktop and mobile",
-    },
-    slides: placeholderSlides,
-    caseStudy: placeholderCaseStudy("to sell their products online with secure payments"),
-  },
-  {
-    slug: "booking-website",
-    title: "Clinic, Salon & Gym Booking",
-    summary: "Booking websites that let customers see services and reserve a slot in seconds.",
-    category: "Booking",
-    year: "2024",
-    tags: ["React", "Booking flow", "WhatsApp"],
-    liveUrl: "",
-    isPlaceholder: true,
-    images: {
-      cover: "/images/work/booking-website-cover.jpg",
-      desktop: "/images/work/booking-website-desktop.jpg",
-      mobile: "/images/work/booking-website-mobile.jpg",
-      alt: "Booking website for a clinic, salon or gym shown on desktop and mobile",
-    },
-    slides: placeholderSlides,
-    caseStudy: placeholderCaseStudy("customers to book appointments online instead of calling"),
-  },
-  {
-    slug: "real-estate-listings",
-    title: "Real Estate Listings",
-    summary: "A property listings website with search, filters and enquiry forms.",
-    category: "Real estate",
-    year: "2024",
-    tags: ["Next.js", "Filters", "Listings"],
-    liveUrl: "",
-    isPlaceholder: true,
-    images: {
-      cover: "/images/work/real-estate-listings-cover.jpg",
-      desktop: "/images/work/real-estate-listings-desktop.jpg",
-      mobile: "/images/work/real-estate-listings-mobile.jpg",
-      alt: "Real estate listings website shown on desktop and mobile",
-    },
-    slides: placeholderSlides,
-    caseStudy: placeholderCaseStudy("to showcase properties and collect enquiries from buyers"),
   },
 ];
 

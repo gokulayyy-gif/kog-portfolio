@@ -4,7 +4,7 @@ import { WorkGrid } from "@/components/sections/WorkGrid";
 
 export const metadata: Metadata = {
   title: "All work",
-  description: "Websites, designs and case studies by Gokul (KOG): learning platforms, restaurants, e-commerce, booking sites and real estate.",
+  description: "Websites, web apps and design case studies by Gokul (KOG), a web designer and developer in Kerala, India.",
   alternates: { canonical: "/work" },
 };
 
