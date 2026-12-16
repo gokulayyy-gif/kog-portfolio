@@ -193,6 +193,12 @@ export const skills: string[] = [
  *  5. Services & starting prices
  * ------------------------------------------------------------------------- */
 
+/**
+ * Show starting prices on the website service cards?
+ * false = cards say "Price on request" with WhatsApp and call buttons.
+ */
+export const showServicePrices = false;
+
 export const services: Service[] = [
   {
     title: "Landing pages",

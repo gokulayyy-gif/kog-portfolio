@@ -39,7 +39,12 @@ export function AiVideo() {
             ))}
           </ul>
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <PriceTag price={aiVideo.price} />
+            <div>
+              <span className="mb-3 inline-block rounded-full bg-accent px-3 py-1 font-mono text-[0.7rem] uppercase tracking-wide text-accent-ink">
+                Launch offer
+              </span>
+              <PriceTag price={aiVideo.price} />
+            </div>
             <div className="flex flex-wrap gap-3 [&_a]:bg-bg [&_a]:text-ink [&_a:hover]:bg-accent [&_a:hover]:text-accent-ink">
               {aiVideo.showreelUrl && (
                 <Button href={aiVideo.showreelUrl} external>

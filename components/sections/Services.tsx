@@ -1,4 +1,4 @@
-import { services } from "@/content/site";
+import { services, showServicePrices, site, whatsappUrl } from "@/content/site";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { CurrencyToggle } from "@/components/ui/CurrencyToggle";
@@ -16,8 +16,12 @@ export function Services() {
           index="02"
           eyebrow="Services"
           title="What I can build for you."
-          intro="Clear starting prices, so you know where you stand. Every project gets a fixed quote before we begin."
-          aside={<CurrencyToggle />}
+          intro={
+            showServicePrices
+              ? "Clear starting prices, so you know where you stand. Every project gets a fixed quote before we begin."
+              : "Every project is different, so you get a clear, fixed quote after a quick chat. Message me on WhatsApp or call to know the price."
+          }
+          aside={showServicePrices ? <CurrencyToggle /> : undefined}
         />
 
         <ul className="grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
@@ -47,7 +51,21 @@ export function Services() {
                     ))}
                   </ul>
                   <div className="mt-auto pt-10">
-                    <PriceTag price={s.price} />
+                    {showServicePrices ? (
+                      <PriceTag price={s.price} />
+                    ) : (
+                      <div className="flex flex-wrap items-baseline gap-x-5 gap-y-2">
+                        <span className="font-display text-xl font-bold tracking-[-0.03em]">Price on request</span>
+                        <span className="flex gap-4 text-sm">
+                          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="tap underline decoration-accent underline-offset-4 hover:text-accent">
+                            WhatsApp me
+                          </a>
+                          <a href={`tel:+${site.contact.whatsapp}`} className="tap underline decoration-accent underline-offset-4 hover:text-accent">
+                            Call me
+                          </a>
+                        </span>
+                      </div>
+                    )}
                   </div>
                 </article>
               </Reveal>
