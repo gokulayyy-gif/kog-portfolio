@@ -161,7 +161,7 @@ export const site = {
     web3formsAccessKey: process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "1434bf2f-348f-4c39-8309-064f95aeb890",
     endpoint: "https://api.web3forms.com/submit",
     budgets: {
-      inr: ["Under ₹5,000", "₹5,000 – ₹10,000", "₹10,000 – ₹25,000", "₹25,000+", "Not sure yet"],
+      inr: ["₹5,000 – ₹8,000", "₹8,000 – ₹12,000", "₹12,000 – ₹15,000", "₹15,000+", "Not sure yet"],
       usd: ["Under $250", "$250 – $500", "$500 – $1,000", "$1,000+", "Not sure yet"],
     },
   },
@@ -198,31 +198,31 @@ export const services: Service[] = [
     title: "Landing pages",
     description: "One focused page that turns visitors into enquiries, sign-ups or sales.",
     includes: ["Custom design", "Mobile-first", "Contact or lead form", "Basic SEO"],
-    price: { inr: 4000, usd: 149 },
+    price: { inr: 5000, usd: 149 },
   },
   {
     title: "Business websites",
     description: "A complete, professional website for your business, up to 5 pages.",
     includes: ["Up to 5 pages", "WhatsApp & contact form", "Google Maps", "SEO setup"],
-    price: { inr: 6000, usd: 299 },
+    price: { inr: 10000, usd: 299 },
   },
   {
     title: "Website redesign",
     description: "Turn an outdated or slow website into a modern one your customers trust.",
     includes: ["Fresh modern design", "Content restructure", "Speed boost", "Mobile fixes"],
-    price: { inr: 5000, usd: 249 },
+    price: { inr: 8000, usd: 249 },
   },
   {
     title: "E-commerce setup",
     description: "A custom online store with product pages, cart and secure payments.",
     includes: ["Product catalogue", "Cart & checkout", "Razorpay or Stripe", "Order emails"],
-    price: { inr: 7000, usd: 499 },
+    price: { inr: 15000, usd: 499 },
   },
   {
     title: "Figma to website",
     description: "Your designs, built pixel-perfect, responsive and animated in code.",
     includes: ["Pixel-perfect build", "Responsive layouts", "Smooth animations", "Clean code"],
-    price: { inr: 3000, usd: 199 },
+    price: { inr: 6000, usd: 199 },
   },
   {
     title: "Maintenance & speed",
@@ -241,7 +241,7 @@ export const aiVideo = {
   description:
     "Beyond websites, I create scroll-stopping AI videos for Instagram, YouTube and ads: funny AI comedy skits, product promos and short-form reels that get shared.",
   includes: ["AI comedy skits", "Instagram reels", "YouTube shorts", "Product promos", "Script & concept", "Captions & music"],
-  price: { inr: 1500, usd: 39, per: "/video" } as Price,
+  price: { inr: 500, usd: 15, per: "/video, up to 10 min" } as Price,
   /** Optional: link to your reels (Instagram, YouTube). Leave "" to hide. */
   showreelUrl: "",
 };
