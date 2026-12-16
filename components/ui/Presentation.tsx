@@ -68,7 +68,7 @@ function SlideMedia({ slide, sizes, className = "" }: { slide: Slide; sizes: str
       <video src={slide.src} autoPlay muted loop playsInline preload="metadata" aria-label={slide.alt} className={className} />
     );
   }
-  return <Image src={slide.src} alt={slide.alt} width={1600} height={1000} sizes={sizes} className={className} />;
+  return <Image src={slide.src} alt={slide.alt} width={3200} height={2000} quality={90} sizes={sizes} className={className} />;
 }
 
 /** Full-screen slideshow viewer */
