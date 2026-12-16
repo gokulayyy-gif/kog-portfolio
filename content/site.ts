@@ -228,7 +228,7 @@ export const services: Service[] = [
     title: "Maintenance & speed",
     description: "Monthly care: updates, fixes, backups and performance tuning.",
     includes: ["Content updates", "Bug fixes", "Speed optimisation", "Monthly check-up"],
-    price: { inr: 1500, usd: 49, per: "/month" },
+    price: { inr: 2000, usd: 49, per: "/month" },
   },
 ];
 
