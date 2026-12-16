@@ -3,7 +3,7 @@
 import type { Price } from "@/content/site";
 import { formatPrice, useCurrency } from "@/components/providers/CurrencyProvider";
 
-/** Shows "From ₹7,000" or "From $149" depending on the selected currency */
+/** Shows "From ₹4,000" or "From $149" depending on the selected currency */
 export function PriceTag({ price }: { price: Price }) {
   const { currency } = useCurrency();
   return (
