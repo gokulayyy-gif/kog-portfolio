@@ -19,7 +19,7 @@ export function Services() {
           intro={
             showServicePrices
               ? "Clear starting prices, so you know where you stand. Every project gets a fixed quote before we begin."
-              : `Every project is different, so you get a clear, fixed quote after a quick chat. Message or call me on ${site.contact.phone} to know the price.`
+              : "Every project is different, so you get a clear, fixed quote after a quick chat. Message me on WhatsApp or call to know the price."
           }
           aside={showServicePrices ? <CurrencyToggle /> : undefined}
         />
@@ -61,7 +61,7 @@ export function Services() {
                             WhatsApp me
                           </a>
                           <a href={`tel:+${site.contact.whatsapp}`} className="tap underline decoration-accent underline-offset-4 hover:text-accent">
-                            Call {site.contact.phone}
+                            Call me
                           </a>
                         </span>
                       </div>

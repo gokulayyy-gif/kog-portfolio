@@ -140,8 +140,6 @@ export const site = {
     email: "gokulayyy@gmail.com",
     /** WhatsApp number in international format, digits only (91 = India) */
     whatsapp: "919497878081",
-    /** Phone number as shown on the site */
-    phone: "+91 94978 78081",
     whatsappMessage: "Hi Gokul, I found your website and I'd like to discuss a project.",
   },
 
